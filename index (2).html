@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Cinema – Đặt vé xem phim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">🎬 Neon Cinema</a>
+    <nav>
+      <a href="#phim">Đang chiếu</a>
+      <a href="#sap">Sắp chiếu</a>
+      <a href="#uudai">Ưu đãi</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-inner" id="heroInner"></div>
+    <div class="dots" id="heroDots"></div>
+  </section>
+
+  <!-- ĐANG CHIẾU -->
+  <section class="wrap reveal" id="phim">
+    <h2>🔥 Phim đang chiếu</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="gridNow"></div>
+  </section>
+
+  <!-- ƯU ĐÃI -->
+  <section class="wrap reveal" id="uudai">
+    <h2>🎁 Ưu đãi hôm nay</h2>
+    <div class="promos">
+      <div class="promo p1"><b>Thứ Ba vui vẻ</b><span>Đồng giá vé 60.000 ₫ cả ngày</span></div>
+      <div class="promo p2"><b>Combo đôi</b><span>2 bắp + 2 nước chỉ 129.000 ₫</span></div>
+      <div class="promo p3"><b>Học sinh – sinh viên</b><span>Giảm 20% khi xuất trình thẻ</span></div>
+    </div>
+  </section>
+
+  <!-- SẮP CHIẾU -->
+  <section class="wrap reveal" id="sap">
+    <h2>⏳ Sắp ra mắt</h2>
+    <div class="grid" id="gridSoon"></div>
+  </section>
+
+  <footer class="foot">© 2026 Neon Cinema · Trang demo tĩnh, dữ liệu chỉ mang tính minh họa</footer>
+
+  <!-- ĐẶT VÉ -->
+  <div class="overlay hidden" id="booking" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="sheet">
+      <button class="x" id="bkClose" aria-label="Đóng">✕</button>
+      <div class="sheet-head">
+        <div class="mini" id="bkPoster"></div>
+        <div><h3 id="bkTitle"></h3><p id="bkMeta"></p><p id="bkDesc" class="desc"></p></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li>Suất chiếu</li><li>Chọn ghế</li><li>Bắp nước</li>
+      </ol>
+
+      <div class="pane" data-pane="1">
+        <h4>Chọn ngày</h4><div class="chips" id="dateChips"></div>
+        <h4>Chọn giờ</h4><div class="chips" id="timeChips"></div>
+      </div>
+
+      <div class="pane" data-pane="2">
+        <div class="screen">MÀN HÌNH</div>
+        <div class="seat-map" id="seatMap"></div>
+        <ul class="legend">
+          <li><i class="seat"></i>Thường</li><li><i class="seat vip"></i>VIP</li>
+          <li><i class="seat selected"></i>Đang chọn</li><li><i class="seat taken"></i>Đã bán</li>
+        </ul>
+      </div>
+
+      <div class="pane" data-pane="3">
+        <h4>Thêm bắp nước cho trọn vẹn buổi xem phim</h4>
+        <div id="comboList"></div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="sum"><small id="sumInfo">Chọn suất chiếu để tiếp tục</small><strong id="sumTotal">0 ₫</strong></div>
+        <button class="btn ghost" id="btnBack">Quay lại</button>
+        <button class="btn" id="btnNext" disabled>Tiếp tục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VÉ -->
+  <div class="overlay hidden" id="done">
+    <canvas id="confetti"></canvas>
+    <div class="ticket">
+      <h3>🎉 Đặt vé thành công!</h3>
+      <div id="ticketBody"></div>
+      <div class="barcode" id="barcode"></div>
+      <button class="btn" id="btnDone">Đặt thêm vé</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
